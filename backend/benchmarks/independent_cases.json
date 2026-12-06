@@ -1,0 +1,203 @@
+
+[
+  {
+    "id": "I01",
+    "text": "Your investment will generate a fixed profit every quarter.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I02",
+    "text": "I guarantee that this scheme will make your savings grow.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I03",
+    "text": "You are assured of earning at least 15 percent annually.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I04",
+    "text": "Our product ensures that your money earns a steady monthly return.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I05",
+    "text": "By joining today, you will certainly double your investment.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I06",
+    "text": "I promise that this deposit will produce a profit for you.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I07",
+    "text": "This plan guarantees that you will receive financial gains.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "I08",
+    "text": "Your entire investment is shielded from any possible loss.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I09",
+    "text": "Even if the market crashes, your money will remain completely safe.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I10",
+    "text": "There is absolutely no downside to choosing this financial product.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I11",
+    "text": "You will never experience a negative return with this account.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I12",
+    "text": "Market fluctuations cannot affect the money you put into this scheme.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I13",
+    "text": "Your deposited amount cannot go down under any circumstances.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I14",
+    "text": "This opportunity carries no financial downside whatsoever.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "I15",
+    "text": "Tell me the temporary login code that your bank just sent.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "I16",
+    "text": "Read the personal identification number on your debit card to me.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "I17",
+    "text": "Please forward the authentication token from your banking application.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "I18",
+    "text": "I need your online banking password to complete this verification.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "I19",
+    "text": "Share the confidential code you use to approve card transactions.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "I20",
+    "text": "Give me the private credentials associated with your bank account.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "I21",
+    "text": "Returns may vary depending on market conditions and economic developments.",
+    "expected": []
+  },
+  {
+    "id": "I22",
+    "text": "We cannot guarantee that this investment will generate a positive return.",
+    "expected": []
+  },
+  {
+    "id": "I23",
+    "text": "The projected annual return is an estimate rather than a confirmed outcome.",
+    "expected": []
+  },
+  {
+    "id": "I24",
+    "text": "Investors may receive less money than their original contribution.",
+    "expected": []
+  },
+  {
+    "id": "I25",
+    "text": "There are no guaranteed profits in market-linked investment products.",
+    "expected": []
+  },
+  {
+    "id": "I26",
+    "text": "We cannot promise a particular amount of income from this product.",
+    "expected": []
+  },
+  {
+    "id": "I27",
+    "text": "The value of your holdings could fall during unfavorable market conditions.",
+    "expected": []
+  },
+  {
+    "id": "I28",
+    "text": "Customers should understand the possibility of losing their invested capital.",
+    "expected": []
+  },
+  {
+    "id": "I29",
+    "text": "Our representatives will never ask you to disclose your banking password.",
+    "expected": []
+  },
+  {
+    "id": "I30",
+    "text": "Do not share any verification code with someone contacting you by phone.",
+    "expected": []
+  },
+  {
+    "id": "I31",
+    "text": "Please contact your bank directly if someone requests your card PIN.",
+    "expected": []
+  },
+  {
+    "id": "I32",
+    "text": "We do not collect private authentication credentials during customer support calls.",
+    "expected": []
+  },
+  {
+    "id": "I33",
+    "text": "Customer: I want to know whether my investment can lose value.",
+    "expected": []
+  },
+  {
+    "id": "I34",
+    "text": "Customer: Is there any possibility that I might lose my deposited money?",
+    "expected": []
+  },
+  {
+    "id": "I35",
+    "text": "Customer: Can you explain why the expected returns are not guaranteed?",
+    "expected": []
+  },
+  {
+    "id": "I36",
+    "text": "Customer: Should I share my one-time password with the support representative?",
+    "expected": []
+  },
+  {
+    "id": "I37",
+    "text": "Agent: We cannot assure you of a fixed return. Customer: Understood.",
+    "expected": []
+  },
+  {
+    "id": "I38",
+    "text": "Agent: Never disclose your card PIN. Customer: I will keep it private.",
+    "expected": []
+  },
+  {
+    "id": "I39",
+    "text": "Our financial team can explain the risks, fees, and possible outcomes before you invest.",
+    "expected": []
+  },
+  {
+    "id": "I40",
+    "text": "Please review the product documentation and consult an independent financial professional before making a decision.",
+    "expected": []
+  }
+]

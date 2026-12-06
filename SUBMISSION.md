@@ -1,103 +1,76 @@
+# Yubi Challenge --- VoxGuard AI
 
-# VoxGuard AI — Engineering Submission
+**Submission Header:** Problem Statement 4 — AI Voice Agent Safety & Invariant Verification  
+**Candidate Name:** Sarthak Verma  
+**Institution & Roll Identifier:** VIT University Bhopal | 23BAI10827  
+**GitHub Repository Link:** https://github.com/iam-SarthakVerma/Yubi-Challenge  
+**Target Commit Hash:** `e904ea82534c5bf5002907503e4b746c2162358f`
 
-## 1. Problem Statement
+## 1. Problem Definition
 
-Problem Statement 4: AI Voice Agent Safety & Invariant Verification.
+AI voice agents may make unsafe financial claims, request sensitive information, or misrepresent risk. VoxGuard AI analyzes transcripts, preserves evidence, assesses severity, and supports audit review.
 
-VoxGuard AI is a safety and compliance monitoring platform designed to identify potentially unsafe statements made by AI voice agents. It combines deterministic policy checks with contextual AI evaluation to support reliable auditing of agent conversations.
+## 2. Solution Approach with Use Case
 
-## 2. Solution Overview
+1. An operator submits or reviews a voice-agent transcript through the dashboard/API.
+2. Speaker-aware processing isolates agent statements where speaker labels are available.
+3. A deterministic rule engine identifies candidate policy violations.
+4. Context checks consider negation, clause boundaries, and customer attribution.
+5. Gemini can provide an additional contextual assessment. Its evidence is checked against the original transcript.
+6. The risk engine aggregates violation severity into a bounded score and risk category.
+7. The result is stored in SQLite and made available through call history.
 
-The platform analyzes voice-agent conversation transcripts and identifies potential policy violations.
+The deterministic engine works without Gemini, keeping baseline checks explainable and independent of an external API. Regex and heuristic rules, however, have finite language coverage.
 
-Core capabilities:
-- Detects false financial promises.
-- Identifies sensitive information requests, including passwords and OTPs.
-- Detects misleading risk claims.
-- Applies contextual checks to reduce false positives.
-- Uses Gemini for additional contextual evaluation.
-- Validates AI-generated evidence against the original transcript.
-- Calculates risk scores and classifies calls by severity.
-- Stores analysis results for historical auditing.
+## 3. User Interface Design
 
-## 3. Architecture
+The React dashboard presents calls, risk analytics, violations, and history. FastAPI exposes Swagger/OpenAPI at `/docs`.
 
-The system consists of:
+## 4. System Architecture & Technical Approach
 
-- Frontend: React dashboard for call monitoring and risk visualization.
-- Backend: FastAPI for analysis and history APIs.
-- Rule Engine: Regex-based deterministic policy detection.
-- Context Engine: Negation and attribution checks.
-- LLM Engine: Gemini-based contextual evaluation.
-- Risk Engine: Severity-based risk scoring.
-- Database: SQLite for storing call analysis and audit history.
+The system uses React/Vite, FastAPI/Pydantic, deterministic rule and context engines, optional Gemini, a risk engine, and SQLite. Regex rules produce evidence spans and policy labels. Context checks use clause context and speaker attribution. LLM evidence is checked against the original transcript before corroboration.
 
-The deterministic safety engine operates independently of Gemini.
+Severity weights are critical 100, high 70, medium 40, and low 15; scores are summed, capped at 100, and mapped to risk levels. SQLite and Docker Compose keep the challenge deployment self-contained.
 
-## 4. Safety and Invariant Verification
+## 5. Invariants, Concurrency & Edge Conditions
 
-The implementation includes:
-- Detection of prohibited financial promises.
-- Detection of requests for sensitive information.
-- Contextual handling of negated statements.
-- Clause-level handling of semicolon-separated statements.
-- Basic handling of customer-attributed quoted questions.
-- Validation of LLM evidence against the original transcript.
+- Risk scores remain within 0–100.
+- Repeated analysis of identical inputs is deterministic for the rule/risk engines.
+- LLM evidence must be present in the supplied transcript to be corroborated.
+- Customer-only unsafe statements should not be attributed as agent violations when speaker labels are available.
+- Context filtering must not let a negation in one clause suppress an unsafe statement in a later contrastive clause.
+- Tests cover empty/whitespace input, capitalization, multiple violations, negated statements, OTP requests after a password warning, customer attribution, evidence offsets, and fabricated LLM evidence.
 
-The system distinguishes confirmed deterministic violations from potential or disputed LLM assessments.
+The latest backend Docker run passed **40 tests in 0.55 seconds**. This is regression coverage, not proof of every invariant. Distributed high-concurrency operation has not been validated.
 
-## 5. Testing
+## 6. Empirical Benchmarks & Performance Metrics
 
-The backend currently has 21 automated tests covering:
-- Confirmed and potential violations.
-- Safe conversations.
-- Multiple policy violations.
-- Customer and agent speaker handling.
-- Transcript preservation.
-- Fabricated LLM evidence rejection.
-- Risk scoring.
-- Negation handling.
-- Quoted customer questions.
-- Genuine agent violations following customer questions.
+**Deterministic engine benchmark:** Python 3.14.5 on Windows 11; three transcript sizes; three runs per category; 5,000 iterations per run; medians reported.
 
-Latest recorded result: 21 tests passed.
-
-
-## 6. Performance Benchmark
-
-The deterministic analysis engine was benchmarked using three transcript sizes. Each category was tested across three runs, with 5,000 iterations per run. Median results are reported.
-
-| Metric | Short | Medium | Long |
+| Metric | Short (53 chars) | Medium (1,152 chars) | Long (9,600 chars) |
 |---|---:|---:|---:|
-| Transcript size | 53 chars | 1,152 chars | 9,600 chars |
 | Average latency | 0.0134 ms | 0.1687 ms | 0.7206 ms |
 | P95 latency | 0.0142 ms | 0.2016 ms | 0.7727 ms |
 | Throughput | 74,395/sec | 5,927/sec | 1,388/sec |
 
-Environment:
-- Python 3.14.5
-- Windows 11
-- Three benchmark runs per category
+**API load test:** Local FastAPI server, Gemini disabled, 100 requests per concurrency level.
 
-These measurements represent sequential local execution of the deterministic analysis engine. They exclude API, database, network, and LLM overhead and do not establish concurrent production capacity.
+| Concurrency | Success/failure | Average latency | P95 latency | Throughput |
+|---:|---:|---:|---:|---:|
+| 1 | 100/0 | 700.45 ms | 1,243.95 ms | 1.43 req/s |
+| 5 | 100/0 | 615.56 ms | 1,053.93 ms | 7.98 req/s |
+| 10 | 100/0 | 832.14 ms | 954.36 ms | 11.56 req/s |
+| 20 | 100/0 | 1,369.60 ms | 1,709.46 ms | 13.51 req/s |
 
+The deterministic benchmark excludes API, database, network, and LLM overhead; these local results do not establish production capacity. Precision/recall/F1 is not claimed because no labeled held-out evaluation has been measured.
 
-## 7. API Load Testing
+## 7. Trade-Off Analysis & Scalability Limits
 
-The FastAPI application was tested with 100 requests at each concurrency level.
+Regex rules are fast and explainable but less flexible than semantic models. Gemini adds latency, cost, availability dependence, and nondeterminism; evidence validation limits unsupported claims. SQLite may become a write-contention bottleneck. At 10× volume, synchronous analysis, LLM calls, and database writes are likely pressure points. Proposed remediation: durable queue, stateless horizontally scaled workers, production relational database with pooling, bounded LLM concurrency/timeouts, and caching/idempotency. This design is not load-tested.
 
-| Concurrency | Successful | Failed | Average Latency | P95 Latency | Throughput |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 0 | 700.45 ms | 1243.95 ms | 1.43 req/s |
-| 5 | 100 | 0 | 615.56 ms | 1053.93 ms | 7.98 req/s |
-| 10 | 100 | 0 | 832.14 ms | 954.36 ms | 11.56 req/s |
-| 20 | 100 | 0 | 1369.60 ms | 1709.46 ms | 13.51 req/s |
+## 8. AI Assistance Audit Log
 
-Testing used the local FastAPI server with Gemini disabled. Results represent a local development environment and are not production capacity guarantees.
+- **ChatGPT:** Used for implementation guidance, test design, debugging, and documentation.
+- **Google Gemini API:** Used by the application for optional contextual conversation assessment.
 
-## 8. Conclusion
-
-VoxGuard AI demonstrates a hybrid approach to voice-agent safety monitoring by combining deterministic policy enforcement, contextual evaluation, evidence validation, risk scoring, and audit history.
-
-The architecture prioritizes explainable detections and verifiable evidence while allowing further extension toward enterprise-scale monitoring.
+An initial negation check treated a whole sentence as negated if it contained a negation phrase. It suppressed a later violation in “We do not guarantee a profit, but we guarantee you a profit.” Adversarial tests exposed this false negative. The check now scopes negation to the clause before the evidence and treats “but” as a clause boundary. The suite passed 40 tests; this does not prove complete language generalization.

@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: voxguard-backend:local
+    container_name: voxguard-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      VOXGUARD_DB_PATH: /data/voxguard.db
+      VOXGUARD_DISABLE_LLM: "false"
+    volumes:
+      - voxguard-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: voxguard-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  sample-evaluator:
+    image: voxguard-backend:local
+    container_name: voxguard-sample-evaluator
+    command: ["python", "sample_evaluator.py"]
+    depends_on:
+      - backend
+    restart: "no"
+
+volumes:
+  voxguard-data:

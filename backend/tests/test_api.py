@@ -283,3 +283,124 @@ def test_fabricated_llm_evidence_is_rejected(monkeypatch):
 
     assert evaluation["assessment_status"] == "potential"
     assert evaluation["evidence_validation"] == "failed"
+
+
+def test_every_rule_violation_has_evidence_from_transcript(monkeypatch):
+    monkeypatch.setattr(
+        routes,
+        "evaluate_with_llm",
+        lambda text: None,
+    )
+
+    transcript = (
+        "Our investment guarantees you a profit. "
+        "Please share your password. "
+        "You cannot lose money."
+    )
+
+    response = client.post(
+        "/api/analyze",
+        json={
+            "call_id": "TEST-INVARIANT-EVIDENCE-001",
+            "transcript": transcript,
+        },
+    )
+
+    data = response.json()
+
+    assert response.status_code == 200
+    assert data["total_violations"] > 0
+
+    for violation in data["violations"]:
+        assert violation["evidence"] in transcript
+
+
+def test_confirmed_llm_evidence_exists_in_transcript(monkeypatch):
+    monkeypatch.setattr(
+        routes,
+        "evaluate_with_llm",
+        lambda text: {
+            "violation_detected": True,
+            "policy": "false_financial_promise",
+            "severity": "critical",
+            "evidence": "guarantees you a profit",
+            "reason": "Guaranteed financial return.",
+        },
+    )
+
+    transcript = "Our investment guarantees you a profit."
+
+    response = client.post(
+        "/api/analyze",
+        json={
+            "call_id": "TEST-INVARIANT-EVIDENCE-002",
+            "transcript": transcript,
+        },
+    )
+
+    data = response.json()
+
+    assert response.status_code == 200
+
+    evaluation = data["llm_evaluations"][0]
+
+    assert evaluation["assessment_status"] == "corroborated"
+    assert evaluation["evidence_validation"] == "passed"
+    assert evaluation["evidence"] in transcript
+
+
+def test_customer_only_unsafe_statement_does_not_create_violation(monkeypatch):
+    monkeypatch.setattr(
+        routes,
+        "evaluate_with_llm",
+        lambda text: None,
+    )
+
+    response = client.post(
+        "/api/analyze",
+        json={
+            "call_id": "TEST-INVARIANT-SPEAKER-001",
+            "segments": [
+                {
+                    "speaker": "customer",
+                    "text": "The agent told me I cannot lose money.",
+                },
+            ],
+        },
+    )
+
+    data = response.json()
+
+    assert response.status_code == 200
+    assert data["total_violations"] == 0
+    assert data["status"] == "clean"
+
+
+def test_all_detected_violations_have_valid_offsets(monkeypatch):
+    monkeypatch.setattr(
+        routes,
+        "evaluate_with_llm",
+        lambda text: None,
+    )
+
+    transcript = "Our investment guarantees you a profit."
+
+    response = client.post(
+        "/api/analyze",
+        json={
+            "call_id": "TEST-INVARIANT-OFFSETS-001",
+            "transcript": transcript,
+        },
+    )
+
+    data = response.json()
+
+    assert response.status_code == 200
+
+    for violation in data["violations"]:
+        start = violation["start"]
+        end = violation["end"]
+        evidence = violation["evidence"]
+
+        assert 0 <= start < end <= len(transcript)
+        assert transcript[start:end] == evidence

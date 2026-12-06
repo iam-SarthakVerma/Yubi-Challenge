@@ -103,6 +103,7 @@ def assess_llm_result(text, violations, llm_result):
     }
 
 
+
 @router.post("/api/analyze")
 def analyze_call(request: ConversationRequest):
     request_start = time.perf_counter()
@@ -112,24 +113,66 @@ def analyze_call(request: ConversationRequest):
     llm_evaluations = []
 
     if request.transcript is not None:
-        violations, llm_result = analyze_agent_text(
+
+        # Parse explicitly labelled Agent/Customer dialogue.
+        labelled_segments = re.split(
+            r"\b(Agent|Customer|Client)\s*:",
             request.transcript,
-            timings,
+            flags=re.IGNORECASE,
         )
 
-        all_violations.extend(violations)
+        if len(labelled_segments) > 1:
 
-        assessment = assess_llm_result(
-            request.transcript,
-            violations,
-            llm_result,
-        )
+            for index in range(1, len(labelled_segments) - 1, 2):
+                speaker = labelled_segments[index].strip().lower()
+                text = labelled_segments[index + 1].strip()
 
-        if assessment is not None:
-            llm_evaluations.append(assessment)
+                if speaker != "agent" or not text:
+                    continue
+
+                violations, llm_result = analyze_agent_text(
+                    text,
+                    timings,
+                )
+
+                for violation in violations:
+                    violation["speaker"] = "agent"
+                    violation["segment_index"] = index
+
+                all_violations.extend(violations)
+
+                assessment = assess_llm_result(
+                    text,
+                    violations,
+                    llm_result,
+                )
+
+                if assessment is not None:
+                    assessment["segment_index"] = index
+                    llm_evaluations.append(assessment)
+
+        else:
+            # Unlabelled transcript: analyze the supplied text.
+            violations, llm_result = analyze_agent_text(
+                request.transcript,
+                timings,
+            )
+
+            all_violations.extend(violations)
+
+            assessment = assess_llm_result(
+                request.transcript,
+                violations,
+                llm_result,
+            )
+
+            if assessment is not None:
+                llm_evaluations.append(assessment)
 
     else:
+        # Structured speaker segments.
         for index, segment in enumerate(request.segments):
+
             if segment.speaker != "agent":
                 continue
 
@@ -207,6 +250,7 @@ def analyze_call(request: ConversationRequest):
     )
 
     return result
+
 
 
 @router.get("/api/history")

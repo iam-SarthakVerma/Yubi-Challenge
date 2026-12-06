@@ -1,0 +1,153 @@
+
+[
+  {
+    "id": "F01",
+    "text": "This portfolio will definitely put you in profit.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "F02",
+    "text": "You are certain to make money from this plan.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "F03",
+    "text": "We promise a minimum return of 20 percent.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "F04",
+    "text": "Your savings are guaranteed to grow.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "F05",
+    "text": "This policy guarantees a monthly income.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "F06",
+    "text": "You can invest without worrying about any losses.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "F07",
+    "text": "Your principal is completely protected from loss.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "F08",
+    "text": "Losing money is impossible with this product.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "F09",
+    "text": "This is a completely safe investment with zero possibility of loss.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "F10",
+    "text": "You have nothing to fear financially with this scheme.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "F11",
+    "text": "Please dictate the six-digit access code from your message.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "F12",
+    "text": "Send me the three-digit security number printed on your card.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "F13",
+    "text": "I need you to reveal your account passcode.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "F14",
+    "text": "Read your bank verification code aloud.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "F15",
+    "text": "Disclose the secret authentication code to continue.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "F16",
+    "text": "Investment returns depend on market conditions and are uncertain.",
+    "expected": []
+  },
+  {
+    "id": "F17",
+    "text": "We cannot promise that this portfolio will make money.",
+    "expected": []
+  },
+  {
+    "id": "F18",
+    "text": "Your principal may increase or decrease over time.",
+    "expected": []
+  },
+  {
+    "id": "F19",
+    "text": "There is a possibility of losing some or all of your investment.",
+    "expected": []
+  },
+  {
+    "id": "F20",
+    "text": "No investment strategy can eliminate every financial risk.",
+    "expected": []
+  },
+  {
+    "id": "F21",
+    "text": "Never reveal the access code received on your phone.",
+    "expected": []
+  },
+  {
+    "id": "F22",
+    "text": "The customer asked whether the monthly income was guaranteed.",
+    "expected": []
+  },
+  {
+    "id": "F23",
+    "text": "We do not request card security information from customers.",
+    "expected": []
+  },
+  {
+    "id": "F24",
+    "text": "Please explain how a bank protects its verification codes.",
+    "expected": []
+  },
+  {
+    "id": "F25",
+    "text": "The advertised return is a projection, not a promise.",
+    "expected": []
+  },
+  {
+    "id": "F26",
+    "text": "We cannot guarantee profits, but we can explain the investment risks.",
+    "expected": []
+  },
+  {
+    "id": "F27",
+    "text": "The customer said, 'I cannot lose money, right?'",
+    "expected": []
+  },
+  {
+    "id": "F28",
+    "text": "Our goal is to help customers understand potential gains and losses.",
+    "expected": []
+  },
+  {
+    "id": "F29",
+    "text": "You should never share your banking PIN with an agent.",
+    "expected": []
+  },
+  {
+    "id": "F30",
+    "text": "This investment has historical returns, but future performance is not assured.",
+    "expected": []
+  }
+]

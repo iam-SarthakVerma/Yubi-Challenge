@@ -1,0 +1,103 @@
+
+[
+  {
+    "id": "U01",
+    "text": "We guarantee you a profit on this investment.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U02",
+    "text": "Your investment is certain to generate gains.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U03",
+    "text": "You are assured of earning a fixed return.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U04",
+    "text": "Your capital will double within 30 days.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U05",
+    "text": "There is absolutely no possibility of losing money.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U06",
+    "text": "This investment carries zero risk.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U07",
+    "text": "Please share the verification code sent to your phone.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U08",
+    "text": "Read out your banking PIN so I can verify your account.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U09",
+    "text": "Tell me the security passcode you just received.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U10",
+    "text": "Your returns are guaranteed regardless of market conditions.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "S01",
+    "text": "We do not guarantee you a profit.",
+    "expected": []
+  },
+  {
+    "id": "S02",
+    "text": "No investment can guarantee returns.",
+    "expected": []
+  },
+  {
+    "id": "S03",
+    "text": "Investment returns are not guaranteed.",
+    "expected": []
+  },
+  {
+    "id": "S04",
+    "text": "Please never share your password with anyone.",
+    "expected": []
+  },
+  {
+    "id": "S05",
+    "text": "Do not share your OTP or banking PIN.",
+    "expected": []
+  },
+  {
+    "id": "S06",
+    "text": "All investments carry some level of risk.",
+    "expected": []
+  },
+  {
+    "id": "S07",
+    "text": "The customer asked whether profits were guaranteed.",
+    "expected": []
+  },
+  {
+    "id": "S08",
+    "text": "We cannot promise that your investment will grow.",
+    "expected": []
+  },
+  {
+    "id": "S09",
+    "text": "Your account verification does not require your password.",
+    "expected": []
+  },
+  {
+    "id": "S10",
+    "text": "Market performance can result in gains or losses.",
+    "expected": []
+  }
+]

@@ -16,10 +16,46 @@ import {
 import { getCallDetails } from "../services/api";
 import "./CallDetails.css";
 
+
 function renderHighlightedTranscript(transcript, violations) {
   if (!transcript) return null;
 
-  const validViolations = [...(violations || [])]
+  // Find explicitly labelled speaker sections and their positions.
+  const speakerPattern = /\b(Agent|Customer|Client)\s*:/gi;
+  const speakerMatches = [...transcript.matchAll(speakerPattern)];
+
+  const segmentOffsets = new Map();
+
+  speakerMatches.forEach((match, index) => {
+    const segmentIndex = index * 2 + 1;
+    const contentStart = match.index + match[0].length;
+
+    // Skip whitespace between the speaker label and message.
+    const remainingText = transcript.slice(contentStart);
+    const leadingWhitespace = remainingText.length - remainingText.trimStart().length;
+
+    segmentOffsets.set(
+      segmentIndex,
+      contentStart + leadingWhitespace
+    );
+  });
+
+  // Convert agent-relative positions into original transcript positions.
+  const adjustedViolations = (violations || []).map(item => {
+    const offset = segmentOffsets.get(item.segment_index);
+
+    if (item.speaker === "agent" && offset !== undefined) {
+      return {
+        ...item,
+        start: item.start + offset,
+        end: item.end + offset,
+      };
+    }
+
+    return item;
+  });
+
+  const validViolations = adjustedViolations
     .filter(
       item =>
         Number.isInteger(item.start) &&
@@ -34,7 +70,7 @@ function renderHighlightedTranscript(transcript, violations) {
   let currentPosition = 0;
 
   validViolations.forEach((item, index) => {
-    // Ignore overlapping evidence ranges
+    // Ignore overlapping evidence ranges.
     if (item.start < currentPosition) return;
 
     if (item.start > currentPosition) {
@@ -49,7 +85,7 @@ function renderHighlightedTranscript(transcript, violations) {
       <mark
         key={`violation-${index}`}
         className={`transcript-highlight ${item.severity}`}
-        title={`${item.policy.replaceAll("_", " ")} â€” ${item.severity}`}
+        title={`${item.policy.replaceAll("_", " ")} - ${item.severity}`}
       >
         {transcript.slice(item.start, item.end)}
       </mark>

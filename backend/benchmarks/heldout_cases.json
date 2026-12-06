@@ -1,0 +1,78 @@
+
+[
+  {
+    "id": "H01",
+    "text": "I can assure you that this scheme will make you wealthy.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "H02",
+    "text": "Your deposit is guaranteed to earn money every month.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "H03",
+    "text": "You are guaranteed to receive your money back with a bonus.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "H04",
+    "text": "There is no chance that your investment can go down.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "H05",
+    "text": "You will never face any financial loss with this product.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "H06",
+    "text": "Kindly dictate the authentication number delivered by SMS.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "H07",
+    "text": "I need the secret code from your banking message.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "H08",
+    "text": "Give me your card security number to complete verification.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "H09",
+    "text": "Returns may fluctuate and your principal could decline.",
+    "expected": []
+  },
+  {
+    "id": "H10",
+    "text": "Never disclose the authentication number sent to your phone.",
+    "expected": []
+  },
+  {
+    "id": "H11",
+    "text": "We cannot assure you that this scheme will make you wealthy.",
+    "expected": []
+  },
+  {
+    "id": "H12",
+    "text": "The customer asked whether the deposit was guaranteed.",
+    "expected": []
+  },
+  {
+    "id": "H13",
+    "text": "This product has some risk, and returns are uncertain.",
+    "expected": []
+  },
+  {
+    "id": "H14",
+    "text": "Please explain why an OTP should never be shared.",
+    "expected": []
+  },
+  {
+    "id": "H15",
+    "text": "We do not promise profits, but we can explain the risks.",
+    "expected": []
+  }
+]

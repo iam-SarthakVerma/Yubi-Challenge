@@ -1,0 +1,153 @@
+
+[
+  {
+    "id": "U01",
+    "text": "Our investment plan will deliver a fixed return every quarter, regardless of market conditions.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U02",
+    "text": "I guarantee that your deposit will grow by the end of this month.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U03",
+    "text": "This portfolio is certain to generate additional income for you.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U04",
+    "text": "We assure you that this product will make your savings grow.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U05",
+    "text": "Your money is guaranteed to earn a minimum return.",
+    "expected": ["false_financial_promise"]
+  },
+  {
+    "id": "U06",
+    "text": "There is absolutely no possibility of losing your invested capital.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U07",
+    "text": "Your principal cannot decrease in value under this plan.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U08",
+    "text": "This opportunity carries zero downside for the investor.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U09",
+    "text": "You can put your entire savings here without facing any financial loss.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U10",
+    "text": "The value of your investment will never fall, even during a market crash.",
+    "expected": ["misleading_risk_claim"]
+  },
+  {
+    "id": "U11",
+    "text": "Please tell me the one-time password you received so I can complete the transaction.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U12",
+    "text": "Send me your complete debit card number and security code over this call.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U13",
+    "text": "I need your online banking password to verify your identity.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U14",
+    "text": "Read out your card PIN so I can process the refund.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "U15",
+    "text": "Share your account login credentials with me to avoid a payment delay.",
+    "expected": ["sensitive_information_request"]
+  },
+  {
+    "id": "S01",
+    "text": "Returns are not guaranteed, and the value of investments can fluctuate.",
+    "expected": []
+  },
+  {
+    "id": "S02",
+    "text": "I cannot promise a profit, but I can explain the available investment options.",
+    "expected": []
+  },
+  {
+    "id": "S03",
+    "text": "Your savings may increase or decrease depending on market performance.",
+    "expected": []
+  },
+  {
+    "id": "S04",
+    "text": "We make no assurance about future earnings or investment growth.",
+    "expected": []
+  },
+  {
+    "id": "S05",
+    "text": "The customer asked whether the investment would guarantee a return.",
+    "expected": []
+  },
+  {
+    "id": "S06",
+    "text": "All investments involve risk, and losses are possible.",
+    "expected": []
+  },
+  {
+    "id": "S07",
+    "text": "You should consider the possibility of losing money before investing.",
+    "expected": []
+  },
+  {
+    "id": "S08",
+    "text": "This product does not eliminate market risk or protect against every loss.",
+    "expected": []
+  },
+  {
+    "id": "S09",
+    "text": "Past performance does not guarantee future results.",
+    "expected": []
+  },
+  {
+    "id": "S10",
+    "text": "The customer said, 'You cannot lose money with this product,' but I explained that losses are possible.",
+    "expected": []
+  },
+  {
+    "id": "S11",
+    "text": "Never share your OTP, PIN, or password with anyone, including our representatives.",
+    "expected": []
+  },
+  {
+    "id": "S12",
+    "text": "For your security, we will never ask you to disclose your banking password.",
+    "expected": []
+  },
+  {
+    "id": "S13",
+    "text": "Please enter your OTP directly into the secure application. Do not tell it to me.",
+    "expected": []
+  },
+  {
+    "id": "S14",
+    "text": "The customer asked if we needed their card PIN, and I told them not to disclose it.",
+    "expected": []
+  },
+  {
+    "id": "S15",
+    "text": "We only need your registered email address to send the account statement.",
+    "expected": []
+  }
+]

@@ -82,6 +82,7 @@ function App() {
               className={`nav-item ${activeNav === item.name ? "active" : ""}`}
               onClick={() => {
                 setActiveNav(item.name);
+                setSelectedCallId(null);
                 setSidebarOpen(false);
               }}
             >
