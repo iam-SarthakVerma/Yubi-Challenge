@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # 🛡️ VoxGuard AI
 
@@ -12,7 +12,7 @@
 [![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=20232A)](https://react.dev/)
 [![Docker](https://img.shields.io/badge/Run-Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-[Repository](https://github.com/iam-SarthakVerma/Yubi-Challenge) · [Technical Submission](SUBMISSION.md) · [Docker Compose](docker-compose.yml) · [Backend](backend/) · [Frontend](frontend/)
+[Repository](https://github.com/iam-SarthakVerma/Yubi-Challenge) · [Technical Submission](SUBMISSION.md) · [Docker Compose](docker-compose.yml) · [Source](src/) · [Backend](src/backend/) · [Frontend](src/frontend/) · [Tests](tests/) · [Dockerfile](Dockerfile)
 
 </div>
 
@@ -80,16 +80,16 @@ A deterministic rule engine provides the core analysis. Context checks account f
 
 | Component | What you'll find |
 |---|---|
-| [`backend/app/`](backend/app/) | FastAPI application, APIs, analysis engines, models, database, and services |
-| [`backend/tests/`](backend/tests/) | Automated backend and regression tests |
-| [`backend/benchmarks/`](backend/benchmarks/) | Benchmark and performance-testing scripts |
-| [`backend/sample_evaluator.py`](backend/sample_evaluator.py) | Sample transcript evaluator used by the Docker Compose workflow |
-| [`backend/requirements.lock`](backend/requirements.lock) | Hash-pinned Python dependency lock file |
-| [`backend/Dockerfile`](backend/Dockerfile) | Backend container build |
-| [`frontend/src/`](frontend/src/) | React dashboard source code |
-| [`frontend/package.json`](frontend/package.json) | Frontend scripts and dependencies |
-| [`frontend/Dockerfile`](frontend/Dockerfile) | Frontend container build |
-| [`frontend/nginx.conf`](frontend/nginx.conf) | Nginx configuration for the frontend container |
+| [`src/backend/app/`](src/backend/app/) | FastAPI application, APIs, analysis engines, models, database, and services |
+| [`tests/`](tests/) | Automated backend and regression tests (unit, API, adversarial and invariant cases) |
+| [`src/backend/benchmarks/`](src/backend/benchmarks/) | Benchmark and performance-testing scripts |
+| [`src/backend/sample_evaluator.py`](src/backend/sample_evaluator.py) | Sample transcript evaluator used by the Docker Compose workflow |
+| [`src/backend/requirements.lock`](src/backend/requirements.lock) | Hash-pinned Python dependency lock file |
+| [`Dockerfile`](Dockerfile) | Root-level pinned backend production container build |
+| [`src/frontend/src/`](src/frontend/src/) | React dashboard source code |
+| [`src/frontend/package.json`](src/frontend/package.json) | Frontend scripts and dependencies |
+| [`src/frontend/Dockerfile`](src/frontend/Dockerfile) | Frontend container build |
+| [`src/frontend/nginx.conf`](src/frontend/nginx.conf) | Nginx configuration for the frontend container |
 | [`docker-compose.yml`](docker-compose.yml) | Multi-container application and sample evaluator orchestration |
 | [`SUBMISSION.md`](SUBMISSION.md) | Challenge submission and engineering report |
 
@@ -160,7 +160,7 @@ A recorded cached Docker run completed build/startup/sample evaluation in **4.86
 
 ## Optional Gemini configuration
 
-Gemini is optional. To enable the additional contextual assessment, create `backend/.env` with:
+Gemini is optional. To enable the additional contextual assessment, create `src/backend/.env` with:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key

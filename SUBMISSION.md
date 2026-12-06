@@ -6,7 +6,7 @@ Invariant Verification\
 **Institution & Roll Identifier:** VIT University Bhopal \| 23BAI10827\
 **GitHub Repository Link:**\
 <https://github.com/iam-SarthakVerma/Yubi-Challenge>\
-**Target Commit Hash:** `e381132c7558e97fa013be571ea15dfcd8c59be5`
+**Target Commit Hash:** To be provided separately in the challenge submission form after the final push.
 
 ## 1. Problem Definition
 

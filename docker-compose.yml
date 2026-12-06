@@ -1,14 +1,14 @@
 services:
   backend:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
     image: voxguard-backend:local
     container_name: voxguard-backend
     ports:
       - "8000:8000"
     env_file:
-      - path: ./backend/.env
+      - path: ./src/backend/.env
         required: false
     environment:
       VOXGUARD_DB_PATH: /data/voxguard.db
@@ -19,7 +19,7 @@ services:
 
   frontend:
     build:
-      context: ./frontend
+      context: ./src/frontend
       dockerfile: Dockerfile
     container_name: voxguard-frontend
     ports:
