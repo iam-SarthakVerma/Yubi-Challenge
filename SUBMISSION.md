@@ -1,10 +1,10 @@
 # Yubi Challenge --- VoxGuard AI
 
-**Submission Header:** Problem Statement 4 — AI Voice Agent Safety & Invariant Verification  
-**Candidate Name:** Sarthak Verma  
-**Institution & Roll Identifier:** VIT University Bhopal | 23BAI10827  
-**GitHub Repository Link:** https://github.com/iam-SarthakVerma/Yubi-Challenge  
-**Target Commit Hash:** `e904ea82534c5bf5002907503e4b746c2162358f`
+**Submission Header:** Problem Statement 4 Ã¢â‚¬â€ AI Voice Agent Safety & Invariant Verification
+**Candidate Name:** Sarthak Verma
+**Institution & Roll Identifier:** VIT University Bhopal | 23BAI10827
+**GitHub Repository Link:** https://github.com/iam-SarthakVerma/Yubi-Challenge
+**Target Commit Hash:** `7f6b34e85a282e893e99719b00fb3d67539e8256`
 
 ## 1. Problem Definition
 
@@ -34,7 +34,7 @@ Severity weights are critical 100, high 70, medium 40, and low 15; scores are su
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-- Risk scores remain within 0–100.
+- Risk scores remain within 0Ã¢â‚¬â€œ100.
 - Repeated analysis of identical inputs is deterministic for the rule/risk engines.
 - LLM evidence must be present in the supplied transcript to be corroborated.
 - Customer-only unsafe statements should not be attributed as agent violations when speaker labels are available.
@@ -66,11 +66,11 @@ The deterministic benchmark excludes API, database, network, and LLM overhead; t
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-Regex rules are fast and explainable but less flexible than semantic models. Gemini adds latency, cost, availability dependence, and nondeterminism; evidence validation limits unsupported claims. SQLite may become a write-contention bottleneck. At 10× volume, synchronous analysis, LLM calls, and database writes are likely pressure points. Proposed remediation: durable queue, stateless horizontally scaled workers, production relational database with pooling, bounded LLM concurrency/timeouts, and caching/idempotency. This design is not load-tested.
+Regex rules are fast and explainable but less flexible than semantic models. Gemini adds latency, cost, availability dependence, and nondeterminism; evidence validation limits unsupported claims. SQLite may become a write-contention bottleneck. At 10Ãƒâ€” volume, synchronous analysis, LLM calls, and database writes are likely pressure points. Proposed remediation: durable queue, stateless horizontally scaled workers, production relational database with pooling, bounded LLM concurrency/timeouts, and caching/idempotency. This design is not load-tested.
 
 ## 8. AI Assistance Audit Log
 
 - **ChatGPT:** Used for implementation guidance, test design, debugging, and documentation.
 - **Google Gemini API:** Used by the application for optional contextual conversation assessment.
 
-An initial negation check treated a whole sentence as negated if it contained a negation phrase. It suppressed a later violation in “We do not guarantee a profit, but we guarantee you a profit.” Adversarial tests exposed this false negative. The check now scopes negation to the clause before the evidence and treats “but” as a clause boundary. The suite passed 40 tests; this does not prove complete language generalization.
+An initial negation check treated a whole sentence as negated if it contained a negation phrase. It suppressed a later violation in Ã¢â‚¬Å“We do not guarantee a profit, but we guarantee you a profit.Ã¢â‚¬Â Adversarial tests exposed this false negative. The check now scopes negation to the clause before the evidence and treats Ã¢â‚¬Å“butÃ¢â‚¬Â as a clause boundary. The suite passed 40 tests; this does not prove complete language generalization.
